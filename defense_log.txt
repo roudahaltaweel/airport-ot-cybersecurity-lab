@@ -1,0 +1,2 @@
+[2026-12-17 15:35:18] [DEFENSE] Unauthorized write blocked -> reverted Belt/Gate to SAFE (OFF)
+[2026-12-17 15:35:20] [DEFENSE] Unauthorized write blocked -> reverted Belt/Gate to SAFE (OFF)
