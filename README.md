@@ -1,51 +1,56 @@
 # Airport OT/ICS Cybersecurity Lab
 
 A hands-on Operational Technology (OT) security lab that simulates a **critical
-infrastructure attack** against an airport **Baggage Handling System** — then
-detects, investigates, and documents it. Built on Kali Linux, Docker, and a
-real PLC speaking **Modbus TCP**.
+infrastructure attack** on an airport **Baggage Handling System** (a PLC speaking
+**Modbus TCP**), then **detects, defends against, investigates, and visualizes** it.
 
-> The lab is **sector-flexible**: edit `config.env` to re-skin the same scenario
-> for Aviation, Oil & Gas, Banking, or Defense — the attack, detection, and
-> forensics stay identical.
+> **Sector-flexible:** edit `config.env` to re-skin the same scenario for
+> Aviation, Oil & Gas, Banking, or Defense — the attack and defense logic stay identical.
 
-## Why this project
-OT protocols like Modbus have **no authentication or encryption**, yet they
-control physical, safety-critical systems. This lab shows the full lifecycle an
-OT defender must understand: recon -> attack -> detection -> forensics -> defense.
+## What this project demonstrates
+- A full OT security lifecycle: **Recon -> Attack -> Detect -> Defend -> Investigate**
+- Both offense and defense, including two defensive controls built from scratch
+- A live SOC dashboard, forensic evidence collection, and MITRE ATT&CK mapping
+- Reusable across critical-infrastructure sectors via a single config file
 
 ## Architecture
 
-## Attack chain
-| Phase      | Tool            | Result                                   |
-|------------|-----------------|------------------------------------------|
-| Recon      | nmap            | Discovered PLC + open Modbus port 502    |
-| Read       | read_plc.py     | Read Belt Motor / Sorting Gate coils     |
-| Attack     | attack_belt.py  | Unauthorized Modbus write — forced system ON |
-| Detection  | ids_detector.py | [ALERT] on unauthorized state change     |
-| Forensics  | run_incident.py | Logged baseline, attack time, evidence   |
+## Security lifecycle
+| Phase       | Component          | Result                                            |
+|-------------|--------------------|---------------------------------------------------|
+| Recon       | nmap               | Discovered the PLC and open Modbus port 502       |
+| Read        | read_plc.py        | Read Belt Motor / Sorting Gate coils              |
+| Attack      | attack_belt.py     | Unauthorized Modbus write forced the system ON    |
+| Detect      | ids_detector.py    | [ALERT] on unauthorized state change              |
+| Defend      | defense_monitor.py | Auto-reverted the system to a safe state          |
+| Prevent     | modbus_firewall.py | Blocked unauthorized writes at the protocol level |
+| Visualize   | soc_dashboard.py   | Live threat console (SECURE / UNDER ATTACK)       |
+| Investigate | run_incident.py    | Logged baseline, attack time, and evidence        |
 
-Full ATT&CK mapping: `docs/MITRE_ATTACK.md` — Findings & defenses: `docs/FINDINGS.md`
+## Defensive controls
+- **Detective - IDS (`ids_detector.py`)**: polls the PLC and alerts on any unauthorized state change.
+- **Responsive - Protective controller (`defense_monitor.py`)**: detects and reverts unauthorized writes, neutralizing the attack in real time.
+- **Preventive - Modbus firewall (`modbus_firewall.py`)**: a protocol-aware allowlist proxy that inspects Modbus function codes, permits reads, and blocks write commands from non-allowlisted hosts.
 
-## Repo structure
+## Components
+| File | Purpose |
+|------|---------|
+| config.env | Active sector profile |
+| config_aviation.env / config_oilgas.env | Swappable sector profiles |
+| lab_profile.py | Loads and displays the active profile |
+| main.st | PLC program (Structured Text, IEC 61131-3) |
+| read_plc.py | Read PLC coils over Modbus |
+| attack_belt.py | Unauthorized Modbus write (the attack) |
+| ids_detector.py | SOC detector - alerts on unauthorized writes |
+| defense_monitor.py | Protective controller - reverts unauthorized writes |
+| modbus_firewall.py | Protocol-aware Modbus allowlist firewall |
+| firewall_demo.py | Demonstrates the firewall blocking a write |
+| soc_dashboard.py | Live SOC web dashboard |
+| run_incident.py | Forensic incident logger |
+| demo.sh | End-to-end demo of the whole lifecycle |
+| docs/ | MITRE ATT&CK mapping, findings and recommendations |
 
 ## How to run
-```bash
-# 1. Start the PLC (Docker)
-docker start baggage-plc
-
-# 2. Read normal state
-python3 read_plc.py
-
-# 3. Run the attack
-python3 attack_belt.py
-
-# 4. In another terminal, run detection, then re-run the attack
-python3 ids_detector.py
-
-# 5. Full incident (baseline -> attack -> evidence)
-python3 run_incident.py
-```
 
 ## Tech stack
 Kali Linux (ARM64) · Docker · SimplePLC · Modbus TCP · pymodbus · nmap · Python
