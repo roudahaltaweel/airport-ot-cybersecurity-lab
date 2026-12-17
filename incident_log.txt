@@ -1,0 +1,12 @@
+
+=== Investigation session started 2026-12-17 14:54:14.741019 ===
+
+=== Investigation session started 2026-12-17 14:56:23.183427 ===
+
+=== Incident investigation started 2026-12-17 14:58:32 ===
+[2026-12-17 14:58:32] EVIDENCE: Coil changed -> Belt=OFF Gate=OFF (attacker: 172.20.20.1)
+[2026-12-17 14:58:33] BASELINE: Belt=OFF Gate=OFF (normal operation)
+[2026-12-17 14:58:35] ATTACK DETECTED: unauthorized Modbus write from 172.20.20.1
+[2026-12-17 14:58:35] EVIDENCE: Coil changed -> Belt=ON Gate=ON (attacker: 172.20.20.1)
+[2026-12-17 14:58:36] EVIDENCE: Belt=ON Gate=ON -> attacker forced baggage system ON (source: 172.20.20.1, port 502, no authentication)
+=== Investigation complete 2026-12-17 14:58:36 ===
