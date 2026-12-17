@@ -1,0 +1,4 @@
+[2026-12-17 16:00:32] [FW] Modbus firewall active on 127.0.0.1:5020 -> PLC 172.20.20.10:502
+[2026-12-17 16:00:32] [FW] Policy: reads allowed; writes allowed only from allowlist ['10.0.0.99']
+[2026-12-17 16:00:34] [FW] ALLOWED func 1 from 127.0.0.1
+[2026-12-17 16:00:34] [FW] BLOCKED write (func 5) from 127.0.0.1 - not on allowlist
