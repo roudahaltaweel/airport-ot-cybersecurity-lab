@@ -11,6 +11,12 @@ infrastructure attack** on an airport **Baggage Handling System** (a PLC speakin
 > **Sector-flexible:** edit config.env to re-skin the same scenario for Aviation,
 > Oil & Gas, Banking, or Defense — the attack and defense logic stay identical.
 
+## Demo video
+
+[Watch the narrated walkthrough](airport_ot_lab_demo_motion2.mp4) - recon, attack, detection, response, prevention, stealth (T0832), forensics, and the IEC 62443 mapping.
+
+[![Watch the demo](banner.png)](airport_ot_lab_demo_motion2.mp4)
+
 ## What this project demonstrates
 - A full OT security lifecycle: **Recon -> Attack -> Detect -> Defend -> Investigate**
 - Both offense and defense, including three defensive controls built from scratch
